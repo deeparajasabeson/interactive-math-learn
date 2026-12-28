@@ -1,0 +1,38 @@
+<nav aria-label="Main">
+  <a class="brand" href="#top">Math<span>Play</span></a>
+  <ul>
+    @for (lab of labs; track lab.id) {
+      <li>
+        <a [href]="'#' + lab.id">{{ lab.topic }}</a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <h1>Don't just read maths.<br /><mark>Play with it.</mark></h1>
+    <p>
+      Drag, slide and drop your way to understanding. Three hands-on labs for students to explore
+      and teachers to demonstrate.
+    </p>
+    <a class="button" href="#pythagoras">Start experimenting</a>
+    <ul class="cards">
+      @for (lab of labs; track lab.id) {
+        <li>
+          <a [href]="'#' + lab.id">
+            <span class="icon" aria-hidden="true">{{ lab.icon }}</span>
+            <span class="tag">{{ lab.topic }}</span>
+            <strong>{{ lab.title }}</strong>
+          </a>
+        </li>
+      }
+    </ul>
+  </header>
+
+  <app-pythagoras />
+  <app-unit-circle />
+  <app-galton />
+</main>
+
+<footer>MathPlay · Learn by experimenting</footer>

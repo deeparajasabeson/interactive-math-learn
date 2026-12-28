@@ -1,0 +1,90 @@
+<section class="lab" id="galton" aria-labelledby="galton-title">
+  <header>
+    <span class="tag">Lab 3 · Probability</span>
+    <h2 id="galton-title">Order out of randomness</h2>
+    <p>
+      At every peg a ball bounces left or right at random. One ball is unpredictable, but hundreds
+      of them build a shape: the <strong>binomial distribution</strong>.
+    </p>
+  </header>
+  <div class="lab-body">
+    <div class="stage">
+      <svg
+        [attr.viewBox]="'0 0 ' + width + ' 450'"
+        role="img"
+        aria-label="Galton board with a histogram of where balls landed"
+      >
+        @for (peg of pegs(); track $index) {
+          <circle class="peg" [attr.cx]="peg.x" [attr.cy]="peg.y" r="4" />
+        }
+        @for (bin of bins(); track $index) {
+          <rect
+            class="bar"
+            [attr.x]="bin.x - bin.width / 2"
+            [attr.y]="binBase - bin.height"
+            [attr.width]="bin.width"
+            [attr.height]="bin.height"
+          />
+          @if (total()) {
+            <line
+              class="expected"
+              [attr.x1]="bin.x - bin.width / 2"
+              [attr.x2]="bin.x + bin.width / 2"
+              [attr.y1]="bin.expectedY"
+              [attr.y2]="bin.expectedY"
+            />
+          }
+          <text [attr.x]="bin.x" y="446" text-anchor="middle">{{ bin.count }}</text>
+        }
+        <line class="base" x1="0" [attr.x2]="width" [attr.y1]="binBase" [attr.y2]="binBase" />
+        @for (ball of balls(); track $index) {
+          <circle class="ball" [attr.cx]="ball.x" [attr.cy]="ball.y" r="6" />
+        }
+      </svg>
+    </div>
+    <div class="controls">
+      <label>
+        <span
+          >Rows of pegs: <output>{{ rows() }}</output></span
+        >
+        <input
+          #rowsInput
+          type="range"
+          min="4"
+          max="12"
+          [value]="rows()"
+          (input)="setRows(+rowsInput.value)"
+        />
+      </label>
+      <label>
+        <span
+          >Chance of bouncing right: <output>{{ (chance() * 100).toFixed(0) }}%</output></span
+        >
+        <input
+          #chanceInput
+          type="range"
+          min="0.1"
+          max="0.9"
+          step="0.05"
+          [value]="chance()"
+          (input)="setChance(+chanceInput.value)"
+        />
+      </label>
+      <div class="buttons">
+        <button type="button" class="button" (click)="drop(1)">Drop 1</button>
+        <button type="button" class="button" (click)="drop(100)">Drop 100</button>
+        <button type="button" class="button ghost" (click)="reset()">Reset</button>
+      </div>
+      <p class="readout">
+        Balls landed: <strong>{{ total() }}</strong><br />
+        Average bin: <strong>{{ total() ? average().toFixed(2) : '–' }}</strong><br />
+        Theory says: rows × chance = {{ (rows() * chance()).toFixed(2) }}<br />
+        White lines show the expected heights.
+      </p>
+      <p class="challenge">
+        <strong>Try this:</strong> set the chance to 80%. Predict where the peak will be before you
+        drop.
+      </p>
+    </div>
+  </div>
+</section>

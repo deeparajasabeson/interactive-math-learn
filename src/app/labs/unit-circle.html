@@ -1,0 +1,118 @@
+<section class="lab" id="unit-circle" aria-labelledby="unit-circle-title">
+  <header>
+    <span class="tag">Lab 2 · Trigonometry</span>
+    <h2 id="unit-circle-title">Turn a circle into a wave</h2>
+    <p>
+      A point travels around a circle of radius 1. Its height is <strong>sin θ</strong> and its
+      sideways position is <strong>cos θ</strong>. Drag the point, or press play.
+    </p>
+  </header>
+  <div class="lab-body">
+    <div class="stage">
+      <svg viewBox="0 0 720 280" role="img" aria-label="Unit circle beside its sine wave">
+        <line
+          class="axis"
+          [attr.x1]="cx - r - 15"
+          [attr.x2]="cx + r + 15"
+          [attr.y1]="cy"
+          [attr.y2]="cy"
+        />
+        <line
+          class="axis"
+          [attr.x1]="cx"
+          [attr.x2]="cx"
+          [attr.y1]="cy - r - 15"
+          [attr.y2]="cy + r + 15"
+        />
+        <line class="axis" [attr.x1]="waveX" [attr.x2]="waveEnd" [attr.y1]="cy" [attr.y2]="cy" />
+        <circle class="circle" [attr.cx]="cx" [attr.cy]="cy" [attr.r]="r" />
+
+        <path class="sin" [attr.d]="sinPath" />
+        @if (showCos()) {
+          <path class="cos" [attr.d]="cosPath" />
+          <line class="cos" [attr.x1]="cx" [attr.x2]="px()" [attr.y1]="cy" [attr.y2]="cy" />
+          <circle class="dot" [attr.cx]="markerX()" [attr.cy]="cy - r * cos()" r="6" />
+        }
+
+        <line class="radius" [attr.x1]="cx" [attr.y1]="cy" [attr.x2]="px()" [attr.y2]="py()" />
+        <line class="sin" [attr.x1]="px()" [attr.x2]="px()" [attr.y1]="cy" [attr.y2]="py()" />
+        <line
+          class="guide"
+          [attr.x1]="px()"
+          [attr.y1]="py()"
+          [attr.x2]="markerX()"
+          [attr.y2]="py()"
+        />
+        <circle class="dot" [attr.cx]="px()" [attr.cy]="py()" r="9" />
+        <circle class="dot" [attr.cx]="markerX()" [attr.cy]="py()" r="7" />
+
+        <text [attr.x]="waveX" y="272">0°</text>
+        <text x="490" y="272" text-anchor="middle">180°</text>
+        <text [attr.x]="waveEnd" y="272" text-anchor="end">360°</text>
+
+        <circle
+          class="drag"
+          [attr.cx]="cx"
+          [attr.cy]="cy"
+          [attr.r]="r + 25"
+          (pointerdown)="startDrag($event)"
+          (pointermove)="drag($event)"
+          (pointerup)="endDrag()"
+          (pointercancel)="endDrag()"
+        />
+      </svg>
+    </div>
+    <div class="controls">
+      <label>
+        <span
+          >Angle θ: <output>{{ degrees().toFixed(0) }}°</output></span
+        >
+        <input
+          #angle
+          type="range"
+          min="0"
+          max="359"
+          [value]="degrees()"
+          (input)="setAngle(+angle.value)"
+        />
+      </label>
+      <label>
+        <span
+          >Speed: <output>{{ speed() }}° per second</output></span
+        >
+        <input
+          #rate
+          type="range"
+          min="15"
+          max="180"
+          step="15"
+          [value]="speed()"
+          (input)="speed.set(+rate.value)"
+        />
+      </label>
+      <label class="check">
+        <input
+          #cosBox
+          type="checkbox"
+          [checked]="showCos()"
+          (change)="showCos.set(cosBox.checked)"
+        />
+        Show cosine (dashed)
+      </label>
+      <div class="buttons">
+        <button type="button" class="button" (click)="toggle()">
+          {{ playing() ? 'Pause' : 'Play' }}
+        </button>
+      </div>
+      <p class="readout">
+        θ = {{ (radians() / 3.141592653589793).toFixed(2) }}π radians<br />
+        sin θ = <strong>{{ sin().toFixed(3) }}</strong><br />
+        cos θ = <strong>{{ cos().toFixed(3) }}</strong><br />
+        sin²θ + cos²θ = {{ (sin() * sin() + cos() * cos()).toFixed(3) }}
+      </p>
+      <p class="challenge">
+        <strong>Try this:</strong> find two different angles where sin θ = 0.5.
+      </p>
+    </div>
+  </div>
+</section>

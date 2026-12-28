@@ -1,0 +1,70 @@
+<section class="lab" id="pythagoras" aria-labelledby="pythagoras-title">
+  <header>
+    <span class="tag">Lab 1 · Geometry</span>
+    <h2 id="pythagoras-title">Why does a² + b² = c²?</h2>
+    <p>
+      Four identical right triangles sit inside a square. Slide them around and watch the empty
+      space. The square and the triangles never change size, so the empty area can't either.
+    </p>
+  </header>
+  <div class="lab-body">
+    <div class="stage">
+      <svg
+        [attr.viewBox]="'-4 -4 ' + (size + 8) + ' ' + (size + 8)"
+        role="img"
+        aria-label="Four right triangles rearranging inside a square"
+      >
+        <rect class="board" x="0" y="0" [attr.width]="size" [attr.height]="size" />
+        @for (points of triangles(); track $index) {
+          <polygon [attr.points]="points" />
+        }
+        <text x="200" y="208" text-anchor="middle" [attr.opacity]="1 - progress() * 2">c²</text>
+        <g [attr.opacity]="progress() * 2 - 1" text-anchor="middle">
+          <text [attr.x]="(a() * scale()) / 2" [attr.y]="(a() * scale()) / 2 + 8">a²</text>
+          <text [attr.x]="size - (b() * scale()) / 2" [attr.y]="size - (b() * scale()) / 2 + 8">
+            b²
+          </text>
+        </g>
+      </svg>
+    </div>
+    <div class="controls">
+      <label>
+        <span
+          >Side a: <output>{{ a() }}</output></span
+        >
+        <input #aInput type="range" min="2" max="8" [value]="a()" (input)="a.set(+aInput.value)" />
+      </label>
+      <label>
+        <span
+          >Side b: <output>{{ b() }}</output></span
+        >
+        <input #bInput type="range" min="2" max="8" [value]="b()" (input)="b.set(+bInput.value)" />
+      </label>
+      <label>
+        <span>Slide the triangles</span>
+        <input
+          #slide
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          [value]="progress()"
+          (input)="scrub(+slide.value)"
+        />
+      </label>
+      <div class="buttons">
+        <button type="button" class="button" (click)="play()">
+          {{ progress() < 0.5 ? 'Rearrange' : 'Put them back' }}
+        </button>
+      </div>
+      <p class="readout">
+        a² + b² = {{ a() * a() }} + {{ b() * b() }} =
+        <strong>{{ a() * a() + b() * b() }}</strong><br />
+        c² = <strong>{{ a() * a() + b() * b() }}</strong>, so c = {{ c().toFixed(2) }}
+      </p>
+      <p class="challenge">
+        <strong>Try this:</strong> find two whole-number sides that make c a whole number too.
+      </p>
+    </div>
+  </div>
+</section>
